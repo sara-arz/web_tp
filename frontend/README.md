@@ -1,16 +1,6 @@
-# TechNest – Laptop E-Commerce Store
+# TechNest Frontend
 
-- **Student Name:** ARZIM Sara
-- **Application Name:** TechNest
-- **Live Application:** https://ttechnest.netlify.app/
-
-## 2. Application Description
-
-TechNest is a React-based e-commerce application designed for browsing and purchasing laptops from different technology brands.
-
-The application provides a user-friendly interface where customers can explore products, view product details, manage their shopping cart, and save their favorite products to a wishlist.
-
-## 3. Technologies Used
+## Technologies Used
 
 - **React.js** – Building the user interface using reusable components.
 - **JavaScript** – Application logic and interactivity.
@@ -19,7 +9,7 @@ The application provides a user-friendly interface where customers can explore p
 - **Vite** – Development environment and build tool.
 - **HTML5** – Application structure.
 
-## 4. Main React Components
+##  Main React Components
 
 | Component       | Description                                              |
 | --------------- | -------------------------------------------------------- |
@@ -30,7 +20,7 @@ The application provides a user-friendly interface where customers can explore p
 | `ProductDetail` | Shows detailed information about a selected laptop.      |
 | `Cart`          | Displays and manages shopping cart items.                |
 
-## 5. Redux State Management
+##  Redux State Management
 
 Redux is used to manage shared application data.
 
@@ -50,7 +40,7 @@ Implemented Redux actions include:
 
 Selectors are used to retrieve cart items, wishlist items, total item count, and subtotal.
 
-## 6. Implemented Features
+## Implemented Features
 
 - Browse laptops from different brands.
 - Filter products by brand.
@@ -63,7 +53,7 @@ Selectors are used to retrieve cart items, wishlist items, total item count, and
 - Switch between light and dark themes.
 - Responsive user interface.
 
-## 7. Screenshots
+##  Screenshots
 
 <p align="center">
   <img src="screenshots/technest.gif" alt="TechNest screenshot slideshow"/>
