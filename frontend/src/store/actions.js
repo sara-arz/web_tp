@@ -5,6 +5,8 @@ export const INCREMENT = "cart/increment";
 export const DECREMENT = "cart/decrement";
 export const CLEAR_CART = "cart/clear";
 export const TOGGLE_WISHLIST = "wishlist/toggle";
+export const SET_USER_DATA = "user/setData";
+export const RESET_USER_DATA = "user/resetData";
 
 // Action creators
 export const addToCart = (product, qty = 1, color = "") => ({
@@ -19,3 +21,12 @@ export const increment = (key) => ({ type: INCREMENT, payload: key });
 export const decrement = (key) => ({ type: DECREMENT, payload: key });
 export const clearCart = () => ({ type: CLEAR_CART });
 export const toggleWishlist = (id) => ({ type: TOGGLE_WISHLIST, payload: id });
+
+export const setUserData = (data) => ({
+  type: SET_USER_DATA,
+  payload: data,
+});
+
+export const resetUserData = () => ({
+  type: RESET_USER_DATA,
+});

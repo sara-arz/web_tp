@@ -1,108 +1,147 @@
-# TechNest – Laptop E-Commerce Store
+# TechNest – E-commerce Application
 
-- **Student Name:** ARZIM Sara
-- **Application Name:** TechNest
-- **Live Application:** https://ttechnest.netlify.app/
+- **Student Name:** Arzim Sara
 
 ## 2. Application Description
 
-TechNest is a React-based e-commerce application designed for browsing and purchasing laptops from different technology brands.
+TechNest is a full-stack e-commerce application for browsing and managing technology products. Users can create accounts, log in, browse products, and manage their shopping carts and wishlists.
 
-The application provides a user-friendly interface where customers can explore products, view product details, manage their shopping cart, and save their favorite products to a wishlist.
+The application uses React for the frontend and Node.js with Express for the backend, connected to a MongoDB database.
 
 ## 3. Technologies Used
 
-- **React.js** – Building the user interface using reusable components.
-- **JavaScript** – Application logic and interactivity.
-- **CSS3** – Styling and responsive design.
-- **Redux** – Managing global application state.
-- **Vite** – Development environment and build tool.
-- **HTML5** – Application structure.
+- **Frontend:** React, Vite, Redux Toolkit, CSS
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB, Mongoose
+- **Authentication:** JWT, bcryptjs, Google OAuth 2.0
+- **Testing:** Postman
+- **Version Control:** Git, GitHub
 
-## 4. Main React Components
+## 4. Database Models
 
-| Component       | Description                                              |
-| --------------- | -------------------------------------------------------- |
-| `Header`        | Navigation, search, and access to the cart and wishlist. |
-| `Hero`          | Homepage introduction and main promotional section.      |
-| `Categories`    | Displays available laptop brands.                        |
-| `ProductGrid`   | Displays products with sorting options.                  |
-| `ProductDetail` | Shows detailed information about a selected laptop.      |
-| `Cart`          | Displays and manages shopping cart items.                |
+The application contains two main MongoDB models:
 
-## 5. Redux State Management
+### Product
+- `name`: Product name
+- `description`: Product description
+- `price`: Product price
+- `category`: Product category
+- `imageUrl`: Product image
+- `stock`: Available quantity
+- `specs`: Technical specifications
 
-Redux is used to manage shared application data.
+### User
+- `name`: User's name
+- `email`: Unique email address
+- `password`: Hashed password
+- `googleId`: Google account identifier
+- `cart`: Shopping cart items
+- `wishlist`: Saved product references
 
-The main Redux state includes:
+Both models include creation and update timestamps.
 
-- **Cart (`items`):** Stores products added to the shopping cart, including their quantities and selected options.
-- **Wishlist (`wishlist`):** Stores the IDs of products saved by the user.
+## 5. API Endpoints and Access Requirements
 
-Implemented Redux actions include:
+Base URL: `http://localhost:3000`
 
-- `ADD_TO_CART`
-- `REMOVE_FROM_CART`
-- `INCREMENT`
-- `DECREMENT`
-- `CLEAR_CART`
-- `TOGGLE_WISHLIST`
+### Authentication
 
-Selectors are used to retrieve cart items, wishlist items, total item count, and subtotal.
+| Method | Endpoint | Access |
+|---|---|---|
+| POST | `/api/auth/register` | Public |
+| POST | `/api/auth/login` | Public |
+| GET | `/api/auth/google` | Public |
+| GET | `/api/auth/google/callback` | Public |
 
-## 6. Implemented Features
+### Products
 
-- Browse laptops from different brands.
-- Filter products by brand.
-- Search for products by name or brand.
-- Sort products by price and name.
-- View individual product details.
-- Add and remove products from the shopping cart.
-- Increase and decrease product quantities.
-- Add and remove products from the wishlist.
-- Switch between light and dark themes.
-- Responsive user interface.
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/products` | Public |
+| GET | `/api/products/:id` | Public |
+| POST | `/api/products` | JWT Required |
+| PUT | `/api/products/:id` | JWT Required |
+| DELETE | `/api/products/:id` | JWT Required |
 
-## 7. Screenshots
+### User Data
 
-<p align="center">
-  <img src="screenshots/technest.gif" alt="TechNest screenshot slideshow"/>
-</p>
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/user/me` | JWT Required |
+| PUT | `/api/user/cart` | JWT Required |
+| PUT | `/api/user/wishlist` | JWT Required |
 
-## 8. Installation and Running Instructions
+### Health Check
 
-### Prerequisites
+| Method | Endpoint | Access |
+|---|---|---|
+| GET | `/api/health` | Public |
 
-- Node.js
-- npm
-- Git
+## 6. JWT Authentication Mechanism
 
-### Clone the repository
+1. Users register with their name, email, and password.
+2. Passwords are hashed using bcryptjs before storage.
+3. During login, the submitted password is compared with the stored hash.
+4. After successful authentication, the server generates a JWT containing the user's ID.
+5. The token is signed using a secret key stored in the environment variables and expires after one day.
+6. The frontend sends the token with protected requests using:
 
-```bash
-git clone https://github.com/sara-arz/technest
+```http
+Authorization: Bearer YOUR_TOKEN
 ```
 
-### Navigate to the project directory
+7. Authentication middleware verifies the token before allowing access to protected endpoints.
+
+Google OAuth authentication is also supported and generates a JWT after successful authentication.
+
+## 7. Installation and Running Instructions
+
+### Backend
 
 ```bash
-cd technest
-```
-
-### Install dependencies
-
-```bash
+cd backend
 npm install
-```
-
-### Start the development server
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal, usually:
+### Frontend
 
-```text
-http://localhost:5173
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
 ```
+
+The backend runs on `http://localhost:3000` and the frontend normally runs on `http://localhost:5173`.
+
+## 8. MongoDB and Environment Configuration
+
+The application uses MongoDB Atlas.
+
+1. Create a MongoDB Atlas cluster.
+2. Configure database credentials and network access.
+3. Obtain the MongoDB connection string.
+4. Create a `.env` file inside the backend directory.
+
+Backend `.env`:
+
+```env
+PORT=3000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret
+GOOGLE_CLIENT_ID=your_google_client_id
+GOOGLE_CLIENT_SECRET=your_google_client_secret
+GOOGLE_CALLBACK_URL=http://localhost:3000/api/auth/google/callback
+FRONTEND_URL=http://localhost:5173
+```
+
+Frontend `.env`:
+
+```env
+VITE_API_URL=http://localhost:3000/api
+```
+
+Replace the placeholder values with your actual configuration.
+

@@ -13,6 +13,9 @@ export default function Header({
   onAbout,
   onWishlist,
   onCart,
+  user,
+  onLoginClick,
+  onLogout,
 }) {
   const count = useSelector(selectCount);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -55,6 +58,9 @@ export default function Header({
           >
             <CartIcon />
             {count > 0 && <span className="badge">{count}</span>}
+          </button>
+          <button className="auth-btn" onClick={user ? onLogout : onLoginClick}>
+            {user ? "Logout" : "Login"}
           </button>
           <button
             className="menu-btn"
