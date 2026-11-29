@@ -1,10 +1,6 @@
 # TechNest Backend
 
-## 1. Project Description
-
-TechNest is an e-commerce application backend built with Node.js and Express.js. It provides REST API endpoints for product management, user authentication, and shopping cart and wishlist operations.
-
-## 2. Technologies Used
+## Technologies Used
 
 - Node.js
 - Express.js
@@ -15,7 +11,7 @@ TechNest is an e-commerce application backend built with Node.js and Express.js.
 - Google OAuth 2.0
 - express-rate-limit
 
-## 3. Database Models
+## Database Models
 
 ### Product
 
@@ -40,7 +36,7 @@ Stores user and authentication information:
 - `cart`
 - `wishlist`
 
-## 4. API Endpoints
+## API Endpoints
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
@@ -58,7 +54,7 @@ Stores user and authentication information:
 | PUT | `/api/user/wishlist` | JWT Required | Update wishlist |
 | GET | `/api/health` | Public | Check API status |
 
-## 5. Authentication and Security
+## Authentication and Security
 
 - User passwords are hashed using bcryptjs before being stored.
 - JWT tokens are generated after successful login.
@@ -73,7 +69,7 @@ Stores user and authentication information:
   - General API: 100 requests per 15 minutes.
   - Login endpoint: 5 requests per 15 minutes.
 
-## 6. Installation and Execution
+## Installation and Execution
 
 Clone the repository, then navigate to the backend directory:
 
@@ -100,7 +96,7 @@ The backend runs locally at:
 
 `http://localhost:3000`
 
-## 7. Environment Configuration
+## Environment Configuration
 
 The backend uses MongoDB Atlas for database storage.
 
