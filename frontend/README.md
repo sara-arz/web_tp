@@ -2,97 +2,87 @@
 
 ## Technologies Used
 
-- **React.js** – Building the user interface using reusable components.
-- **JavaScript** – Application logic and interactivity.
-- **CSS3** – Styling and responsive design.
-- **Redux** – Managing global application state.
-- **Vite** – Development environment and build tool.
-- **HTML5** – Application structure.
+- React.js
+- JavaScript
+- Redux Toolkit
+- CSS3
+- HTML5
+- Vite
 
-##  Main React Components
+## Main Components
 
-| Component       | Description                                              |
-| --------------- | -------------------------------------------------------- |
-| `Header`        | Navigation, search, and access to the cart and wishlist. |
-| `Hero`          | Homepage introduction and main promotional section.      |
-| `Categories`    | Displays available laptop brands.                        |
-| `ProductGrid`   | Displays products with sorting options.                  |
-| `ProductDetail` | Shows detailed information about a selected laptop.      |
-| `Cart`          | Displays and manages shopping cart items.                |
+| Component | Description |
+|---|---|
+| Header | Navigation, search, cart and wishlist access |
+| Hero | Homepage introduction |
+| Categories | Displays product categories |
+| ProductGrid | Displays and sorts products |
+| ProductDetail | Displays individual product information |
+| Cart | Manages shopping cart items |
+| Auth | Handles user authentication |
 
-##  Redux State Management
+## Features
 
-Redux is used to manage shared application data.
-
-The main Redux state includes:
-
-- **Cart (`items`):** Stores products added to the shopping cart, including their quantities and selected options.
-- **Wishlist (`wishlist`):** Stores the IDs of products saved by the user.
-
-Implemented Redux actions include:
-
-- `ADD_TO_CART`
-- `REMOVE_FROM_CART`
-- `INCREMENT`
-- `DECREMENT`
-- `CLEAR_CART`
-- `TOGGLE_WISHLIST`
-
-Selectors are used to retrieve cart items, wishlist items, total item count, and subtotal.
-
-## Implemented Features
-
-- Browse laptops from different brands.
-- Filter products by brand.
-- Search for products by name or brand.
+- Browse products retrieved from MongoDB through the backend API.
+- Search and filter products.
 - Sort products by price and name.
-- View individual product details.
-- Add and remove products from the shopping cart.
-- Increase and decrease product quantities.
-- Add and remove products from the wishlist.
+- View product details.
+- Register and log in.
+- Authenticate using Google OAuth.
+- Add and remove cart items.
+- Manage wishlist items.
+- Persist cart and wishlist data for authenticated users.
 - Switch between light and dark themes.
 - Responsive user interface.
 
-##  Screenshots
+## Screenshots
 
-<p align="center">
-  <img src="screenshots/technest.gif" alt="TechNest screenshot slideshow"/>
-</p>
+![TechNest application](screenshots/technest.gif)
 
-## 8. Installation and Running Instructions
+## Installation and Running
 
 ### Prerequisites
 
 - Node.js
 - npm
-- Git
+- MongoDB Atlas account
 
-### Clone the repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/sara-arz/technest
+git clone https://github.com/sara-arz/web_tp.git
+cd web_tp
 ```
 
-### Navigate to the project directory
+### 2. Install and start the backend
 
 ```bash
-cd technest
-```
-
-### Install dependencies
-
-```bash
+cd backend
 npm install
 ```
 
-### Start the development server
+Configure the backend `.env` file using `backend/.env.example`, then start the server:
 
 ```bash
 npm run dev
 ```
 
-Open the local URL displayed in your terminal, usually:
+The backend runs at `http://localhost:3000`.
 
-```text
-http://localhost:5173
+### 3. Install and start the frontend
+
+Open another terminal:
+
+```bash
+cd web_tp/frontend
+npm install
+npm run dev
 ```
+
+The frontend runs at `http://localhost:5173`.
+
+## Backend Documentation
+
+For backend setup, database models, API endpoints, and authentication details, see [`backend/README.md`](../backend/README.md).
+
+For general project information, see the [root README](../README.md).
