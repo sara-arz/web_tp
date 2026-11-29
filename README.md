@@ -1,14 +1,14 @@
 # TechNest – E-commerce Application
 
-- **Student Name:** Arzim Sara
+**Student Name:** Arzim Sara
 
-## 2. Application Description
+## Application Description
 
 TechNest is a full-stack e-commerce application for browsing and managing technology products. Users can create accounts, log in, browse products, and manage their shopping carts and wishlists.
 
 The application uses React for the frontend and Node.js with Express for the backend, connected to a MongoDB database.
 
-## 3. Technologies Used
+## Technologies Used
 
 - **Frontend:** React, Vite, Redux Toolkit, CSS
 - **Backend:** Node.js, Express.js
@@ -17,7 +17,7 @@ The application uses React for the frontend and Node.js with Express for the bac
 - **Testing:** Postman
 - **Version Control:** Git, GitHub
 
-## 4. Database Models
+## Database Models
 
 The application contains two main MongoDB models:
 
@@ -40,7 +40,7 @@ The application contains two main MongoDB models:
 
 Both models include creation and update timestamps.
 
-## 5. API Endpoints and Access Requirements
+## API Endpoints and Access Requirements
 
 Base URL: `http://localhost:3000`
 
@@ -77,7 +77,7 @@ Base URL: `http://localhost:3000`
 |---|---|---|
 | GET | `/api/health` | Public |
 
-## 6. JWT Authentication Mechanism
+##  JWT Authentication Mechanism
 
 1. Users register with their name, email, and password.
 2. Passwords are hashed using bcryptjs before storage.
@@ -94,7 +94,7 @@ Authorization: Bearer YOUR_TOKEN
 
 Google OAuth authentication is also supported and generates a JWT after successful authentication.
 
-## 7. Installation and Running Instructions
+## Installation and Running Instructions
 
 ### Backend
 
@@ -116,7 +116,7 @@ npm run dev
 
 The backend runs on `http://localhost:3000` and the frontend normally runs on `http://localhost:5173`.
 
-## 8. MongoDB and Environment Configuration
+## MongoDB and Environment Configuration
 
 The application uses MongoDB Atlas.
 
