@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "TechNest",
+    "slug": "technest-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "usesCleartextTraffic": true
+    },
+    "plugins": [
+      "expo-status-bar",
+      "expo-font",
+      "expo-web-browser"
+    ]
+  }
+}
