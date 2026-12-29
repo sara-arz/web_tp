@@ -2,10 +2,8 @@
 
 ## Technologies Used
 
-- Node.js
-- Express.js
-- MongoDB Atlas
-- Mongoose
+- Node.js and Express.js
+- MongoDB Atlas and Mongoose
 - JSON Web Token (JWT)
 - bcryptjs
 - Google OAuth 2.0
@@ -13,101 +11,76 @@
 
 ## Database Models
 
+Both models include creation and update timestamps.
+
 ### Product
 
-Stores product information:
-
-- `name`
-- `description`
-- `price`
-- `category`
-- `imageUrl`
-- `stock`
-- `specs`
+- `name`: Product name
+- `description`: Product description
+- `price`: Product price
+- `category`: Product category
+- `imageUrl`: Product image
+- `stock`: Available quantity
+- `specs`: Technical specifications
 
 ### User
 
-Stores user and authentication information:
-
-- `name`
-- `email`
-- `password`
-- `googleId`
-- `cart`
-- `wishlist`
+- `name`: User's name
+- `email`: Unique email address
+- `password`: Hashed password
+- `googleId`: Google account identifier
+- `cart`: Shopping cart items
+- `wishlist`: Saved product references
 
 ## API Endpoints
 
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | Public | Register a user |
-| POST | `/api/auth/login` | Public | Log in |
-| GET | `/api/auth/google` | Public | Start Google authentication |
-| GET | `/api/auth/google/callback` | Public | Handle Google authentication callback |
-| GET | `/api/products` | Public | Get all products |
-| GET | `/api/products/:id` | Public | Get a product by ID |
-| POST | `/api/products` | JWT Required | Create a product |
-| PUT | `/api/products/:id` | JWT Required | Update a product |
-| DELETE | `/api/products/:id` | JWT Required | Delete a product |
-| GET | `/api/user/me` | JWT Required | Get user information |
-| PUT | `/api/user/cart` | JWT Required | Update shopping cart |
-| PUT | `/api/user/wishlist` | JWT Required | Update wishlist |
-| GET | `/api/health` | Public | Check API status |
+| Method | Endpoint                    | Access       | Description                           |
+| ------ | --------------------------- | ------------ | ------------------------------------- |
+| POST   | `/api/auth/register`        | Public       | Register a user                       |
+| POST   | `/api/auth/login`           | Public       | Log in                                |
+| GET    | `/api/auth/google`          | Public       | Start Google authentication           |
+| GET    | `/api/auth/google/callback` | Public       | Handle Google authentication callback |
+| GET    | `/api/products`             | Public       | Get all products                      |
+| GET    | `/api/products/:id`         | Public       | Get a product by ID                   |
+| POST   | `/api/products`             | JWT Required | Create a product                      |
+| PUT    | `/api/products/:id`         | JWT Required | Update a product                      |
+| DELETE | `/api/products/:id`         | JWT Required | Delete a product                      |
+| GET    | `/api/user/me`              | JWT Required | Get cart and wishlist                 |
+| PUT    | `/api/user/cart`            | JWT Required | Update shopping cart                  |
+| PUT    | `/api/user/wishlist`        | JWT Required | Update wishlist                       |
+| POST   | `/api/orders/checkout`      | JWT Required | Place an order and decrease stock     |
+| GET    | `/api/health`               | Public       | Check API status                      |
 
 ## Authentication and Security
 
-- User passwords are hashed using bcryptjs before being stored.
-- JWT tokens are generated after successful login.
-- Tokens contain the authenticated user's ID and expire after one day.
-- Protected routes require a valid JWT in the request header:
+1. Passwords are hashed with bcryptjs before storage.
+2. At login, the submitted password is compared with the stored hash.
+3. The server returns a JWT containing the user's ID, which expires after one day. Google OAuth login also generates a JWT.
+4. Protected requests send it in the header `Authorization: Bearer YOUR_TOKEN`, and middleware verifies it.
 
-  `Authorization: Bearer YOUR_TOKEN`
-
-- Authentication middleware verifies tokens before granting access to protected routes.
-- Google OAuth 2.0 is supported.
-- Rate limiting protects the API against excessive requests:
-  - General API: 100 requests per 15 minutes.
-  - Login endpoint: 5 requests per 15 minutes.
+Rate limits: 100 requests per 15 minutes for the API, and 5 per 15 minutes for login.
 
 ## Installation and Execution
 
-Clone the repository, then navigate to the backend directory:
+1. Create a MongoDB Atlas cluster, configure database credentials and network access, and copy the connection string.
+2. Create a `.env` file in `backend/` (see `.env.example`):
 
-```bash
-cd backend
-npm install
-```
+   ```env
+   PORT=3000
+   MONGODB_URI=your_mongodb_connection_string
+   JWT_SECRET=your_jwt_secret
+   GOOGLE_CLIENT_ID=your_google_client_id
+   GOOGLE_CLIENT_SECRET=your_google_client_secret
+   GOOGLE_CALLBACK_URL=http://localhost:3000/api/auth/google/callback
+   FRONTEND_URL=http://localhost:5173
+   ```
 
-Create a `.env` file in the backend directory and configure the environment variables.
+3. Install and start:
 
-Start the development server:
+   ```bash
+   cd backend
+   npm install
+   npm run dev     # or: npm start
+   ```
 
-```bash
-npm run dev
-```
-
-Or start the server normally:
-
-```bash
-npm start
-```
-
-The backend runs locally at:
-
-`http://localhost:3000`
-
-## Environment Configuration
-
-The backend uses MongoDB Atlas for database storage.
-
-Create a `.env` file using the following variables:
-
-```env
-PORT=3000
-MONGODB_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-GOOGLE_CLIENT_ID=your_google_client_id
-GOOGLE_CLIENT_SECRET=your_google_client_secret
-GOOGLE_CALLBACK_URL=http://localhost:3000/api/auth/google/callback
-FRONTEND_URL=http://localhost:5173
-```
+The backend runs at `http://localhost:3000`.
